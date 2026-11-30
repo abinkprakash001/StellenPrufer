@@ -2382,6 +2382,7 @@ function displayResult(data, inputs, targetBoxId = "resultBox") {
 
 
 
+                <!-- Hidden for thesis presentation:
                 <div style="padding: 10px 12px; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 6px;">
 
                     <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -2399,6 +2400,7 @@ function displayResult(data, inputs, targetBoxId = "resultBox") {
                     </div>
 
                 </div>
+                -->
 
                 <!-- Hidden for thesis presentation:
                 <div style="padding: 10px 12px; background: #ffffff; border: 1px solid #e4e4e7; border-radius: 6px;">
