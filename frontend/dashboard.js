@@ -1,13 +1,14 @@
 // StellenPrüfer Core Verification Dashboard Scripts
 
 function getApiBase() {
-
-    return (window.location.protocol === "file:" || window.location.port !== "5000")
-
-        ? "http://127.0.0.1:5000"
-
-        : "";
-
+    if (window.location.protocol === "file:") {
+        return "http://127.0.0.1:5000";
+    }
+    const host = window.location.hostname;
+    if ((host === "localhost" || host === "127.0.0.1") && window.location.port && window.location.port !== "5000") {
+        return "http://127.0.0.1:5000";
+    }
+    return "";
 }
 
 function getCurrentUser() {
@@ -573,7 +574,7 @@ function applyUserToPage(user) {
             el.style.display = "none";
         });
         // If Admin navigated to profile.html, redirect to admin.html
-        if (window.location.pathname.endsWith("profile.html")) {
+        if (window.location.pathname.endsWith("profile.html") || window.location.pathname.endsWith("/profile")) {
             window.location.href = "admin.html";
             return;
         }
