@@ -523,9 +523,10 @@ def verify_job():
     has_only_company = bool(company) and not (job_title or recruiter_email or salary or job_description)
     has_all_manual_details = bool(job_title and company and recruiter_email and salary and job_description)
     has_contract_input = (check_type == "job_contract") and (has_pdf_or_image or bool(job_description))
+    has_job_description = bool(job_description)
 
     has_extension_or_quick_check = bool(from_extension or job_url or (company and job_title))
-    if not has_pdf_or_image and not has_url and not has_only_company and not has_all_manual_details and not has_contract_input and not has_extension_or_quick_check:
+    if not has_pdf_or_image and not has_url and not has_only_company and not has_all_manual_details and not has_contract_input and not has_job_description and not has_extension_or_quick_check:
         return jsonify({
             "success": False,
             "error": (
@@ -608,7 +609,7 @@ def verify_job():
                     job_description = synced_t["description"].strip()
 
     vt_report = None
-    date_posted = None
+    date_posted = ext_date_posted or None
     valid_through = None
     availability_status = None
     domain = get_domain(job_url) if job_url else None

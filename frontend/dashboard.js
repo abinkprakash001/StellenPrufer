@@ -652,6 +652,8 @@ function loadUser() {
 
     if (!user || !user.email) {
 
+        const isPublicPage = /\/(about|extension)(\.html)?$/i.test(window.location.pathname);
+
         fetch(`${getApiBase()}/api/current-user`)
 
             .then(r => r.json())
@@ -666,7 +668,7 @@ function loadUser() {
 
                     if (document.getElementById("historyList")) loadUserHistory();
 
-                } else {
+                } else if (!isPublicPage) {
 
                     window.location.href = "login.html";
 
@@ -676,7 +678,11 @@ function loadUser() {
 
             .catch(() => {
 
-                window.location.href = "login.html";
+                if (!isPublicPage) {
+
+                    window.location.href = "login.html";
+
+                }
 
             });
 
@@ -2598,9 +2604,9 @@ function displayResult(data, inputs, targetBoxId = "resultBox") {
 
                     <div style="font-size: 12px; color: #71717a; font-weight: 500;">5. Posted Date</div>
 
-                    <div style="margin-top: 3px; color: #18181b; font-weight: 600;">
+                    <div style="margin-top: 3px; color: ${isClosedTop ? '#991b1b' : (isGhostTop ? '#92400e' : '#18181b')}; font-weight: 600;">
 
-                        ${escapeHtml(data.date_posted || 'Recent')} (Active)
+                        ${escapeHtml(data.date_posted || 'Recent')} (${isClosedTop ? 'Closed' : (isGhostTop ? 'Old / >45 Days' : 'Active')})
 
                     </div>
 
@@ -2612,7 +2618,7 @@ function displayResult(data, inputs, targetBoxId = "resultBox") {
 
                     <div style="margin-top: 3px; color: #18181b; font-weight: 600;">
 
-                        ${escapeHtml(salaryVal || 'Standard company pay')}
+                        ${escapeHtml((salaryVal && !/^\d{1,2}$/.test(String(salaryVal).trim())) ? salaryVal : 'Standard company pay')}
 
                     </div>
 
